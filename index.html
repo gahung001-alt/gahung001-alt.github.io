@@ -13,14 +13,15 @@
   <style>
     :root {
       --navy-bg: #0f2137;        /* 左側深海軍藍 */
-      --navy-light: #1a3352;
+      --navy-hover: #1a3554;     /* 選單懸停底色 */
       --white-bg: #ffffff;       /* 右側純白底 */
       --soft-bg: #f8fafc;        /* 卡片與區塊微灰底 */
-      --accent-blue: #2563eb;    /* 重點強調藍 */
+      --accent-blue: #3b82f6;    /* 亮藍強調色 */
+      --primary-blue: #2563eb;   /* 按鈕藍 */
       --text-dark: #1e293b;      /* 主文字深灰 */
       --text-muted: #64748b;     /* 輔助文字灰 */
       --border-light: #e2e8f0;
-      --sidebar-width: 22%;      /* 左側欄寬度比例（約20%） */
+      --sidebar-width: 22%;      /* 左側固定欄寬度 */
     }
 
     * {
@@ -41,55 +42,123 @@
       line-height: 1.7;
     }
 
-    /* ==================== 區塊通用雙欄結構 (左20%深藍 / 右80%白底) ==================== */
-    .split-section {
-      display: flex;
-      min-height: 85vh;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .left-panel {
+    /* ==================== 左側完全固定側邊欄 (Fixed Sidebar) ==================== */
+    .fixed-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
       width: var(--sidebar-width);
+      min-width: 240px;
+      height: 100vh;
       background-color: var(--navy-bg);
       color: #ffffff;
-      padding: 4rem 2.2rem;
+      padding: 3.5rem 2rem;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      position: relative;
-      flex-shrink: 0;
+      justify-content: space-between;
+      z-index: 100;
+      overflow-y: auto;
     }
 
-    .left-panel .brand-logo {
-      font-size: 1.5rem;
+    .sidebar-header .brand-title {
+      font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: 0.5px;
-      margin-bottom: 3.5rem;
       color: #ffffff;
+      white-space: nowrap;
+      margin-bottom: 0.5rem;
     }
 
-    .left-panel .sub-tag {
-      font-size: 0.9rem;
+    .sidebar-header .sub-tag {
+      font-size: 0.88rem;
       color: #93c5fd;
       font-weight: 500;
-      margin-bottom: 0.6rem;
-      letter-spacing: 0.5px;
     }
 
-    .left-panel .section-heading {
-      font-size: 2.1rem;
-      font-weight: 800;
-      line-height: 1.25;
+    /* 左側大主題導覽選單 */
+    .sidebar-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: auto 0;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      border-left: 4px solid transparent;
+    }
+
+    .sidebar-nav a i {
+      width: 20px;
+      text-align: center;
+      font-size: 1rem;
+      color: #93c5fd;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-nav a:hover {
+      background-color: var(--navy-hover);
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    /* 目前所在區塊的高亮樣式 */
+    .sidebar-nav a.active {
+      background-color: var(--navy-hover);
+      color: #ffffff;
+      border-left-color: var(--accent-blue);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar-nav a.active i {
       color: #ffffff;
     }
 
-    .right-panel {
-      width: calc(100% - var(--sidebar-width));
+    .sidebar-footer {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* ==================== 右側可捲動主內容區 ==================== */
+    .main-content {
+      margin-left: max(var(--sidebar-width), 240px);
+      width: calc(100% - max(var(--sidebar-width), 240px));
       background-color: var(--white-bg);
-      padding: 4.5rem 6rem 4.5rem 5rem;
+    }
+
+    .content-section {
+      min-height: 92vh;
+      padding: 5rem 5.5rem;
+      border-bottom: 1px solid var(--border-light);
       display: flex;
       flex-direction: column;
       justify-content: center;
+    }
+
+    .section-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy-bg);
+      margin-bottom: 2.2rem;
     }
 
     /* ==================== 第一區：首頁 Hero ==================== */
@@ -127,7 +196,7 @@
     }
 
     .hero-info h1 {
-      font-size: 2.5rem;
+      font-size: 2.4rem;
       font-weight: 800;
       color: var(--navy-bg);
       line-height: 1.25;
@@ -138,7 +207,7 @@
       color: var(--text-muted);
       font-size: 1.02rem;
       margin-bottom: 1.8rem;
-      max-width: 540px;
+      max-width: 560px;
     }
 
     .contact-list {
@@ -156,7 +225,7 @@
     }
 
     .contact-list i {
-      color: var(--accent-blue);
+      color: var(--primary-blue);
       width: 18px;
       text-align: center;
     }
@@ -168,11 +237,10 @@
     }
 
     .contact-list a:hover {
-      color: var(--accent-blue);
+      color: var(--primary-blue);
       text-decoration: underline;
     }
 
-    /* 社群按鈕（參考圖藍色方塊按鈕） */
     .social-links {
       display: flex;
       gap: 0.75rem;
@@ -182,7 +250,7 @@
       width: 38px;
       height: 38px;
       border-radius: 6px;
-      background-color: var(--accent-blue);
+      background-color: var(--primary-blue);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -203,13 +271,6 @@
       max-width: 850px;
     }
 
-    .about-container h2 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: var(--navy-bg);
-      margin-bottom: 1.2rem;
-    }
-
     .about-text {
       color: var(--text-muted);
       font-size: 1.05rem;
@@ -226,9 +287,9 @@
       background-color: var(--soft-bg);
       border: 1px solid var(--border-light);
       color: var(--navy-bg);
-      padding: 0.5rem 1.1rem;
+      padding: 0.55rem 1.15rem;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       transition: all 0.25s ease;
     }
@@ -244,7 +305,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.8rem;
-      max-width: 1000px;
+      max-width: 1020px;
     }
 
     .project-card {
@@ -281,7 +342,7 @@
     .card-badge {
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent-blue);
+      color: var(--primary-blue);
       text-transform: uppercase;
       margin-bottom: 0.4rem;
     }
@@ -302,7 +363,7 @@
     .timeline-list {
       list-style: none;
       max-width: 820px;
-      border-left: 3px solid var(--accent-blue);
+      border-left: 3px solid var(--primary-blue);
       padding-left: 2rem;
       margin-left: 0.5rem;
     }
@@ -325,14 +386,14 @@
       height: 14px;
       border-radius: 50%;
       background-color: var(--white-bg);
-      border: 3px solid var(--accent-blue);
+      border: 3px solid var(--primary-blue);
     }
 
     .timeline-stage {
       display: inline-block;
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--accent-blue);
+      color: var(--primary-blue);
       background-color: #eff6ff;
       padding: 0.2rem 0.75rem;
       border-radius: 6px;
@@ -351,90 +412,62 @@
       font-size: 0.96rem;
     }
 
-    /* ==================== 右側懸浮快速導覽列 ==================== */
-    .floating-nav {
-      position: fixed;
-      right: 1.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
-      padding: 0.5rem;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(15, 33, 55, 0.1);
-      border: 1px solid var(--border-light);
-      backdrop-filter: blur(6px);
-    }
-
-    .nav-dot {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 1rem;
-      position: relative;
-      transition: all 0.25s ease;
-    }
-
-    .nav-dot:hover {
-      background-color: #eff6ff;
-      color: var(--accent-blue);
-    }
-
-    .nav-dot.active {
-      background-color: var(--navy-bg);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 33, 55, 0.25);
-    }
-
-    /* 滑鼠懸停顯示中文提示標籤 */
-    .nav-dot::after {
-      content: attr(data-label);
-      position: absolute;
-      right: 52px;
-      background-color: var(--navy-bg);
-      color: #ffffff;
-      font-size: 0.78rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(6px);
-      transition: all 0.2s ease;
-    }
-
-    .nav-dot:hover::after {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
     /* ==================== RWD 響應式設計（平板與手機） ==================== */
     @media (max-width: 960px) {
-      .split-section {
-        flex-direction: column;
+      .fixed-sidebar {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        padding: 1.2rem 1.5rem;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .sidebar-header .sub-tag,
+      .sidebar-footer {
+        display: none;
+      }
+
+      .sidebar-header .brand-title {
+        font-size: 1.15rem;
+        margin-bottom: 0;
+      }
+
+      .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 0.4rem;
+        margin: 0;
+      }
+
+      .sidebar-nav a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.88rem;
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+      }
+
+      .sidebar-nav a.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--accent-blue);
+      }
+
+      .sidebar-nav a:hover {
+        transform: none;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .content-section {
         min-height: auto;
-      }
-
-      .left-panel {
-        width: 100%;
-        padding: 2.5rem 2rem;
-      }
-
-      .left-panel .brand-logo {
-        margin-bottom: 1.2rem;
-      }
-
-      .right-panel {
-        width: 100%;
-        padding: 3rem 2rem;
+        padding: 3.5rem 1.8rem;
       }
 
       .hero-content {
@@ -450,42 +483,37 @@
       .social-links {
         justify-content: center;
       }
-
-      .floating-nav {
-        right: 0.75rem;
-        padding: 0.35rem;
-      }
-
-      .nav-dot {
-        width: 34px;
-        height: 34px;
-        font-size: 0.9rem;
-      }
     }
   </style>
 </head>
 <body>
 
-  <!-- 右側快速跳轉導覽圖示列 -->
-  <nav class="floating-nav" aria-label="區塊導覽">
-    <a href="#home" class="nav-dot active" data-label="首頁簡介"><i class="fa-solid fa-house"></i></a>
-    <a href="#about" class="nav-dot" data-label="關於我"><i class="fa-solid fa-user"></i></a>
-    <a href="#achievements" class="nav-dot" data-label="學習方法與成果"><i class="fa-solid fa-layer-group"></i></a>
-    <a href="#future" class="nav-dot" data-label="未來規劃"><i class="fa-solid fa-compass"></i></a>
-  </nav>
-
-  <!-- ==================== 第一區：首頁 Hero ==================== -->
-  <section id="home" class="split-section">
-    <div class="left-panel">
-      <!-- 網站標題 -->
-      <div class="brand-logo">Vito Cheng 簡介</div>
+  <!-- ==================== 左側固定不動的深藍導覽框 ==================== -->
+  <aside class="fixed-sidebar">
+    <div class="sidebar-header">
+      <div class="brand-title">Vito Cheng 簡介</div>
       <div class="sub-tag">👋 Welcome to my portfolio</div>
-      <h2 class="section-heading">Personal<br>Profile</h2>
     </div>
 
-    <div class="right-panel">
+    <!-- 點擊後右側白底區域自動平滑捲動至對應主題 -->
+    <ul class="sidebar-nav" id="sidebarNav">
+      <li><a href="#home" class="active"><i class="fa-solid fa-house"></i><span>Personal Profile</span></a></li>
+      <li><a href="#about"><i class="fa-solid fa-user"></i><span>About Me</span></a></li>
+      <li><a href="#achievements"><i class="fa-solid fa-layer-group"></i><span>學習方法與成果</span></a></li>
+      <li><a href="#future"><i class="fa-solid fa-compass"></i><span>未來規劃</span></a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      © 2026 Vito Cheng
+    </div>
+  </aside>
+
+  <!-- ==================== 右側白色主內容區 ==================== -->
+  <main class="main-content">
+
+    <!-- 第一區：首頁 Hero -->
+    <section id="home" class="content-section">
       <div class="hero-content">
-        <!-- 個人照片：請將 profile.jpg 放在與 index.html 同一層資料夾 -->
         <div class="avatar-frame">
           <img
             src="profile.jpg"
@@ -495,17 +523,14 @@
         </div>
 
         <div class="hero-info">
-          <!-- 編輯區：主標題（身份） -->
           <h1>電機工程學系大一生<br>Electrical Engineering</h1>
 
-          <!-- 編輯區：3 行自我介紹 -->
           <p class="intro-text">
             你好，我是 鄭嘉宏（Vito Cheng），目前就讀於國立臺北大學電機工程學系。
             我習慣從第一性原理出發理解計算機結構、程式邏輯與硬體運作機制，
             並持續透過實作專案累積解決問題的能力。
           </p>
 
-          <!-- 編輯區：聯絡資訊 -->
           <ul class="contact-list">
             <li>
               <i class="fa-solid fa-location-dot"></i>
@@ -521,7 +546,6 @@
             </li>
           </ul>
 
-          <!-- 編輯區：社群連結按鈕 -->
           <div class="social-links">
             <a href="https://github.com/gahung001-alt" target="_blank" class="social-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
             <a href="mailto:your.email@example.com" class="social-btn" title="Email"><i class="fa-solid fa-envelope"></i></a>
@@ -529,25 +553,18 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==================== 第二區：關於我 / 學習目標 ==================== -->
-  <section id="about" class="split-section">
-    <div class="left-panel">
-      <div class="sub-tag">Background & Goals</div>
-      <h2 class="section-heading">About Me</h2>
-    </div>
-
-    <div class="right-panel">
+    <!-- 第二區：關於我 / 學習目標 -->
+    <section id="about" class="content-section">
       <div class="about-container">
-        <h2>背景與專注領域</h2>
-        <!-- 編輯區：詳述你的背景與學習目標 -->
+        <div class="section-eyebrow">Background & Goals</div>
+        <h2 class="section-title">About Me｜背景與專注領域</h2>
+
         <p class="about-text">
           在大學一年級的基礎課程中，我專注於微積分、C 語言程式設計與計算機概論的底層邏輯建構。相較於死記硬背，我更重視推導公式與程式碼背後的運作原理。目前我對機器人硬體控制、感測器系統整合以及軟硬體協同設計抱有高度興趣，期望在大學期間建立紮實的工程實戰能力。
         </p>
 
-        <!-- 編輯區：關鍵字標籤 -->
         <div class="focus-tags">
           <span class="tag-pill">C / Python 程式設計</span>
           <span class="tag-pill">計算機組織與邏輯</span>
@@ -556,19 +573,14 @@
           <span class="tag-pill">第一性原理學習</span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==================== 第三區：學習方法與成果 ==================== -->
-  <section id="achievements" class="split-section">
-    <div class="left-panel">
-      <div class="sub-tag">Methods & Projects</div>
-      <h2 class="section-heading">學習方法<br>與成果</h2>
-    </div>
+    <!-- 第三區：學習方法與成果 -->
+    <section id="achievements" class="content-section">
+      <div class="section-eyebrow">Methods & Projects</div>
+      <h2 class="section-title">學習方法與成果</h2>
 
-    <div class="right-panel">
       <div class="cards-grid">
-        <!-- 卡片 1（編輯區：可替換圖片與文字） -->
         <article class="project-card">
           <img
             src="profile.jpg"
@@ -582,7 +594,6 @@
           </div>
         </article>
 
-        <!-- 卡片 2（編輯區：可替換圖片與文字） -->
         <article class="project-card">
           <img
             src="profile.jpg"
@@ -596,7 +607,6 @@
           </div>
         </article>
 
-        <!-- 卡片 3（編輯區：可替換圖片與文字） -->
         <article class="project-card">
           <img
             src="profile.jpg"
@@ -610,65 +620,24 @@
           </div>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==================== 第四區：未來規劃 ==================== -->
-  <section id="future" class="split-section">
-    <div class="left-panel">
-      <div class="sub-tag">Roadmap & Vision</div>
-      <h2 class="section-heading">未來規劃</h2>
-    </div>
+    <!-- 第四區：未來規劃 -->
+    <section id="future" class="content-section">
+      <div class="section-eyebrow">Roadmap & Vision</div>
+      <h2 class="section-title">未來規劃</h2>
 
-    <div class="right-panel">
       <ul class="timeline-list">
-        <!-- 階段 1（編輯區） -->
         <li class="timeline-item">
           <span class="timeline-stage">階段一｜大一至大二（基礎扎根期）</span>
           <h3>【預留標題：穩固電機核心與程式實作能力】</h3>
           <p>【預留文字區：在這裡貼上你對大一、大二的具體規劃，例如修畢核心必修、參與專題實驗室或技術競賽。】</p>
         </li>
 
-        <!-- 階段 2（編輯區） -->
         <li class="timeline-item">
           <span class="timeline-stage">階段二｜大三至大四（專業深化期）</span>
           <h3>【預留標題：聚焦機器人與感測控制專題】</h3>
           <p>【預留文字區：在這裡貼上你對高年級實務專題、跨領域整合或實習的想像與目標。】</p>
         </li>
 
-        <!-- 階段 3（編輯區） -->
-        <li class="timeline-item">
-          <span class="timeline-stage">階段三｜畢業後與長期職涯（專業發展期）</span>
-          <h3>【預留標題：投入硬體系統研發與工程實踐】</h3>
-          <p>【預留文字區：在這裡貼上你對研究所深造或進入科技產業發展的長期藍圖。】</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ==================== JavaScript：捲動監聽與導覽高亮 ==================== -->
-  <script>
-    const sections = document.querySelectorAll('.split-section');
-    const navLinks = document.querySelectorAll('.nav-dot');
-
-    window.addEventListener('scroll', () => {
-      let currentId = '';
-
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= sectionTop - sectionHeight / 3) {
-          currentId = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${currentId}`) {
-          link.classList.add('active');
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+        
