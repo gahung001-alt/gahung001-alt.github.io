@@ -28,7 +28,7 @@
       --text-body: #334155;
       --text-muted: #64748b;
       --border-light: #e2e8f0;
-      --sidebar-width: 23%;
+      --sidebar-width: 24%;
     }
 
     * {
@@ -53,7 +53,7 @@
     .scroll-progress {
       position: fixed;
       top: 0;
-      left: max(var(--sidebar-width), 250px);
+      left: max(var(--sidebar-width), 265px);
       width: 0%;
       height: 3px;
       background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
@@ -67,11 +67,11 @@
       top: 0;
       left: 0;
       width: var(--sidebar-width);
-      min-width: 250px;
+      min-width: 265px;
       height: 100vh;
       background: linear-gradient(165deg, var(--navy-deep) 0%, var(--navy-mid) 52%, var(--navy-light) 100%);
       color: #ffffff;
-      padding: 3.2rem 1.8rem;
+      padding: 3rem 1.6rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -80,7 +80,6 @@
       overflow: hidden;
     }
 
-    /* 側邊欄背景裝飾光暈 */
     .fixed-sidebar::before {
       content: "";
       position: absolute;
@@ -109,25 +108,26 @@
       letter-spacing: 0.3px;
     }
 
-    /* 左側四大主題導覽選單 */
+    /* 左側五大主題導覽選單 */
     .sidebar-nav {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.55rem;
       margin: auto 0;
     }
 
     .sidebar-nav a {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
-      padding: 0.95rem 1.15rem;
+      gap: 0.85rem;
+      padding: 0.88rem 1.05rem;
       border-radius: 12px;
       color: #cbd5e1;
       text-decoration: none;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 700;
+      line-height: 1.35;
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
       border-left: 3px solid transparent;
     }
@@ -137,6 +137,7 @@
       text-align: center;
       font-size: 1rem;
       color: #7dd3fc;
+      flex-shrink: 0;
       transition: transform 0.25s ease, color 0.25s ease;
     }
 
@@ -168,14 +169,14 @@
 
     /* ==================== 右側可捲動白底主內容區 ==================== */
     .main-content {
-      margin-left: max(var(--sidebar-width), 250px);
-      width: calc(100% - max(var(--sidebar-width), 250px));
+      margin-left: max(var(--sidebar-width), 265px);
+      width: calc(100% - max(var(--sidebar-width), 265px));
       background-color: var(--white-bg);
     }
 
     .content-section {
       min-height: 92vh;
-      padding: 5.5rem 5.5rem;
+      padding: 5.5rem 5rem;
       border-bottom: 1px solid var(--border-light);
       display: flex;
       flex-direction: column;
@@ -214,31 +215,31 @@
     .section-lead {
       font-size: 1.05rem;
       color: var(--text-muted);
-      max-width: 760px;
+      max-width: 780px;
       margin-bottom: 2.5rem;
     }
 
-    /* ==================== 第一區：首頁 Hero (無圖片版精緻排版) ==================== */
+    /* ==================== 第一區：首頁 Hero ==================== */
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       background: linear-gradient(90deg, #eff6ff, #f0f9ff);
       border: 1px solid #bae6fd;
       color: #0369a1;
-      padding: 0.4rem 1rem;
+      padding: 0.48rem 1.15rem;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.6rem;
     }
 
     .hero-title {
-      font-size: 3rem;
+      font-size: 2.85rem;
       font-weight: 800;
       color: var(--text-dark);
-      line-height: 1.2;
-      margin-bottom: 1.2rem;
+      line-height: 1.25;
+      margin-bottom: 1.3rem;
       letter-spacing: -0.5px;
     }
 
@@ -249,18 +250,18 @@
     }
 
     .hero-intro {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--text-body);
-      max-width: 720px;
+      max-width: 740px;
       margin-bottom: 2.2rem;
       line-height: 1.85;
     }
 
     .hero-meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(2, minmax(250px, 1fr));
       gap: 1rem;
-      max-width: 760px;
+      max-width: 780px;
       margin-bottom: 2.2rem;
     }
 
@@ -300,7 +301,7 @@
     }
 
     .meta-text a, .meta-text span {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--text-dark);
       text-decoration: none;
@@ -383,7 +384,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.5rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1rem;
     }
 
     .pillar-card {
@@ -465,10 +466,6 @@
       overflow: hidden;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
       transition: all 0.3s ease;
-    }
-
-    .method-card::top {
-      content: "";
     }
 
     .method-card:hover {
@@ -566,6 +563,60 @@
       line-height: 1.75;
     }
 
+    /* ==================== 第五區：AI 能如何幫助我完成目標 ==================== */
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .ai-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      padding: 1.9rem;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.04);
+      transition: all 0.3s ease;
+    }
+
+    .ai-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-blue);
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.1);
+    }
+
+    .ai-card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .ai-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy-mid), var(--accent-blue));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .ai-card-top h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .ai-card p {
+      font-size: 0.95rem;
+      color: var(--text-body);
+      line-height: 1.75;
+    }
+
     /* 返回頂部按鈕 */
     .back-to-top {
       position: fixed;
@@ -636,7 +687,7 @@
 
       .sidebar-nav a {
         padding: 0.5rem 0.85rem;
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         white-space: nowrap;
         border-left: none;
         border-bottom: 3px solid transparent;
@@ -662,7 +713,11 @@
       }
 
       .hero-title {
-        font-size: 2.15rem;
+        font-size: 2.1rem;
+      }
+
+      .hero-meta-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -684,6 +739,7 @@
       <li><a href="#about"><i class="fa-solid fa-microchip"></i><span>About Me</span></a></li>
       <li><a href="#achievements"><i class="fa-solid fa-layer-group"></i><span>學習方法與成果</span></a></li>
       <li><a href="#future"><i class="fa-solid fa-compass"></i><span>未來規劃</span></a></li>
+      <li><a href="#ai-help"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI 能如何幫助我完成目標</span></a></li>
     </ul>
 
     <div class="sidebar-footer">
@@ -700,12 +756,11 @@
       <div class="section-inner">
         <div class="hero-badge">
           <i class="fa-solid fa-bolt"></i>
-          <span>國立臺北大學 電機工程學系大一生</span>
+          <span>國立臺北大學 電機系大一 鄭嘉宏 學號:411587001</span>
         </div>
 
         <h1 class="hero-title">
-          你好，我是 <span>鄭嘉宏 Vito Cheng</span><br>
-          探索機器人硬體與系統控制的工程學習者
+          <span>探索機器人硬體與系統控制</span>的工程學習者
         </h1>
 
         <p class="hero-intro">
@@ -726,6 +781,14 @@
             <div class="meta-text">
               <small>所在地區</small>
               <span>新北市三峽區 / 台北市</span>
+            </div>
+          </div>
+
+          <div class="meta-card">
+            <div class="meta-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="meta-text">
+              <small>電子信箱 Gmail</small>
+              <a href="mailto:ga.hung001@gmail.com">ga.hung001@gmail.com</a>
             </div>
           </div>
 
@@ -770,7 +833,6 @@
         </div>
 
         <div class="se-pillars-grid">
-          <!-- 支柱一：控制理論與動態系統 -->
           <div class="pillar-card">
             <div class="pillar-header">
               <div class="pillar-icon"><i class="fa-solid fa-sliders"></i></div>
@@ -788,7 +850,6 @@
             </div>
           </div>
 
-          <!-- 支柱二：機器人感測與驅動硬體 -->
           <div class="pillar-card">
             <div class="pillar-header">
               <div class="pillar-icon"><i class="fa-solid fa-robot"></i></div>
@@ -806,7 +867,6 @@
             </div>
           </div>
 
-          <!-- 支柱三：嵌入式系統與即時運算 -->
           <div class="pillar-card">
             <div class="pillar-header">
               <div class="pillar-icon"><i class="fa-solid fa-microchip"></i></div>
@@ -901,6 +961,49 @@
       </div>
     </section>
 
+    <!-- ==================== 第五區：AI 能如何幫助我完成目標 ==================== -->
+    <section id="ai-help" class="content-section">
+      <div class="section-inner">
+        <div class="section-eyebrow">AI-Augmented Engineering</div>
+        <h2 class="section-title">AI 能如何幫助我完成目標</h2>
+        <p class="section-lead">
+          在現代工程學習與研發流程中，善用 AI 工具不只是為了加快速度，更是將 AI 作為個人導師、程式碼審查員與系統設計加速器，把精力聚焦在核心物理直覺與創新架構上。
+        </p>
+
+        <div class="ai-grid">
+          <div class="ai-card">
+            <div class="ai-card-top">
+              <div class="ai-icon"><i class="fa-solid fa-brain"></i></div>
+              <h3>1. 24 小時第一性原理導師</h3>
+            </div>
+            <p>
+              在鑽研微積分、工程數學、訊號與系統或計算機底層結構時，透過 AI 進行蘇格拉底式提問與觀念驗證，即時釐清公式背後的物理意義，打破盲點並建立更嚴謹的邏輯推導習慣。
+            </p>
+          </div>
+
+          <div class="ai-card">
+            <div class="ai-card-top">
+              <div class="ai-icon"><i class="fa-solid fa-terminal"></i></div>
+              <h3>2. 嵌入式程式開發與除錯夥伴</h3>
+            </div>
+            <p>
+              撰寫 C/C++、Python 或微控制器（MCU）韌體時，利用 AI 快速生成通訊協定測試範例、分析記憶體與位元運算錯誤，並協助重構程式碼結構，縮短從演算法到硬體執行的驗證週期。
+            </p>
+          </div>
+
+          <div class="ai-card">
+            <div class="ai-card-top">
+              <div class="ai-icon"><i class="fa-solid fa-diagram-project"></i></div>
+              <h3>3. 系統架構規劃與資料整合</h3>
+            </div>
+            <p>
+              在規劃機器人硬體專題與查閱技術文件（Datasheet）時，借助 AI 整理感測器規格比較、輔助控制系統參數模擬思路，並高效建置個人技術網站與專案紀錄，讓學習成果具象化。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- 返回頂部按鈕 -->
@@ -919,20 +1022,17 @@
       const scrollY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-      // 更新頂部閱讀進度條
       if (docHeight > 0) {
         const progress = (scrollY / docHeight) * 100;
         scrollProgress.style.width = `${progress}%`;
       }
 
-      // 控制返回頂部按鈕顯示
       if (scrollY > 400) {
         backToTop.classList.add('show');
       } else {
         backToTop.classList.remove('show');
       }
 
-      // 同步左側選單高亮狀態
       let currentId = '';
       sections.forEach(section => {
         const sectionTop = section.offsetTop;
